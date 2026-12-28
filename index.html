@@ -151,7 +151,7 @@ function rain(){var box=document.createElement('div');box.className='fall';var i
  document.body.appendChild(box);setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box)},5200)}
 var celebrated=false;
 function celebrate(){if(celebrated)return;celebrated=true;applause();rain()}
-var CONGRATS=['مبروك يا اشطر شطوره!','مبروك يا اشطر بطابيطوووو!','فخور بيكي ي كتكوتي'];
+var CONGRATS=['مبروك يا اشطر شطوره!','مبروك يا اشطر بطابيطوووو!','فخور بيكي ي كتكوتي','عاش ي لولو'];
 function confetti(){var colors=['#3f7f70','#7fbfae','#e0b84c','#c22633'],out='';for(var i=0;i<14;i++){var l=(i*7+5)%96;var d=(i%7)*0.12;out+='<span style="left:'+l+'%;background:'+colors[i%4]+';animation-delay:'+d+'s"></span>'}return '<div class="confetti" aria-hidden="true">'+out+'</div>'}
 var SCENES={
  door:'<circle cx="6" cy="11" r="2.4"/><path d="M6 13.5v6M3.5 15.5h5M4 23l2-3.5 2 3.5"/><path d="M9 16c2.5 0 4 .6 5 1.6"/><path d="M12.6 15.6l1.8 2-2.4.8"/><path d="M14 5h13v22H14z"/><path d="M27 5l-5 3v16l5 3"/><circle cx="23.5" cy="16" r="1"/><path d="M3 27h26"/>',
