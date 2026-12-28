@@ -68,6 +68,10 @@ button{font:inherit;cursor:pointer}
 @media(min-width:760px){.wrap{padding:32px 28px 80px}h1{font-size:32px}}
 .qart{display:flex;justify-content:center;color:var(--teal);margin:4px 0 10px}
 @media(max-width:420px){.qart svg{width:48px;height:48px}}
+.celebrate{position:relative;overflow:hidden;border-radius:14px;background:#eef5f2;padding:18px 14px;text-align:center;margin:0 0 12px}
+.congrats{font-size:18px;font-weight:700;color:var(--teal);margin:0;position:relative;z-index:1}
+.confetti span{position:absolute;top:-10px;width:6px;height:10px;border-radius:2px;opacity:.9;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(140px) rotate(260deg);opacity:0}}
 </style>
 </head>
 <body>
@@ -132,6 +136,7 @@ function playClip(id,texts){
 function playNext(){if(!queue.length){return}var next=queue.shift();playClip(next.id,next.texts)}
 function playQueue(list){queue=list.slice();playNext()}
 var SPK={};
+function confetti(){var colors=['#3f7f70','#7fbfae','#e0b84c','#c22633'],out='';for(var i=0;i<14;i++){var l=(i*7+5)%96;var d=(i%7)*0.12;out+='<span style="left:'+l+'%;background:'+colors[i%4]+';animation-delay:'+d+'s"></span>'}return '<div class="confetti" aria-hidden="true">'+out+'</div>'}
 var SCENES={
  door:'<circle cx="6" cy="11" r="2.4"/><path d="M6 13.5v6M3.5 15.5h5M4 23l2-3.5 2 3.5"/><path d="M9 16c2.5 0 4 .6 5 1.6"/><path d="M12.6 15.6l1.8 2-2.4.8"/><path d="M14 5h13v22H14z"/><path d="M27 5l-5 3v16l5 3"/><circle cx="23.5" cy="16" r="1"/><path d="M3 27h26"/>',
  car:'<circle cx="6" cy="11" r="2.4"/><path d="M6 13.5v6M3.5 15.5h5M4 23l2-3.5 2 3.5"/><path d="M9 16c2.5 0 4 .6 5 1.6"/><path d="M12.6 15.6l1.8 2-2.4.8"/><path d="M9 19l2-5h12l3 5"/><path d="M8 19h18v4H8z"/><circle cx="12" cy="24" r="2"/><circle cx="21" cy="24" r="2"/>',
@@ -238,6 +243,7 @@ function render(){
   h+='<p class="note">إجاباتك بتتحفظ على جهازك، فتقدر تخرج وتكمل بعدين.</p>';
  } else if(state.view==='result'){
   h+='<div class="card"><p class="label">النتيجة</p><h2>نتيجتك '+correct+' من '+list.length+'</h2>';
+  if(pct>=70)h+='<div class="celebrate">'+confetti()+'<p class="congrats">مبروك! '+(pct>=90?'نتيجة ممتازة':'نتيجة حلوة')+' 🎉</p></div>';
   h+='<p class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</p>';
   h+='<p>'+correct+' صح · '+(answered-correct)+' غلط'+(scopeTitle?' · '+esc(scopeTitle):'')+'</p><p>'+points+' نقطة'+(exam.mode==='play'?' · وضع اللعب بالوقت':'')+'</p>';
   h+='<button class="primary" data-restart="1">'+(exam.mode==='play'?'جولة تانية (20 سؤال)':'أعد الامتحان')+'</button><button class="secondary" data-view="rules">راجع القواعد</button><button class="secondary" data-view="start">الصفحة الأولى</button></div>';
