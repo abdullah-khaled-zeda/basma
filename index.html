@@ -97,7 +97,7 @@ button{font:inherit;cursor:pointer}
 var D=JSON.parse(document.getElementById('data').textContent);
 var S=D.sections, TOTAL=D.total, ALL=S.reduce(function(a,s){return a.concat(s.questions)},[]);
 var LS='basmga.site.v1';
-var BUILD='2026-12-29 00:57';
+var BUILD='2026-12-29 01:02';
 function load(){try{return JSON.parse(localStorage.getItem(LS))||null}catch(e){return null}}
 function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
 var state=load()||{view:'start',mode:'exam',exam:{scope:null,index:0,answers:{},done:false},speaking:null,history:{},lastFirst:null};
@@ -260,6 +260,16 @@ function render(){
   S.forEach(function(s,i){h+='<button class="topic" data-topic="'+esc(s.id)+'"><span class="n">'+(i+1)+'</span><span class="t"><b>'+esc(s.titleAr)+'</b><span>'+esc(s.titleEn)+'</span></span><span class="c">'+s.questions.length+' سؤال</span></button>'});
   h+='</div>';
  } else if(state.view==='exam'){
+  if(exam.break){
+   var dn=Object.keys(exam.answers).length,cr=score(list,exam.answers),pt=roundPoints(list,exam.answers),bp=dn?Math.round(cr/dn*100):0;
+   var bb=bp>=90?'نتيجة ممتازة، إنت متمكن منها خلاص':bp>=70?'نتيجة حلوة، كده تمام':bp>=50?'قربت خالص، شوية كمان وتوصل':bp>=30?'ماشي في الطريق، كمّل وهتوصل':'يلا نجرب تاني، كل محاولة بتفرق';
+   h+='<div class="card"><p class="label">وقفة تشجيع</p><h2>خلصت '+dn+' من '+list.length+'</h2>';
+   h+='<div class="celebrate">'+confetti()+'<p class="congrats">'+CONGRATS[Math.floor(Math.random()*CONGRATS.length)]+' 🎉</p><p class="band">'+bb+'</p></div>';
+   h+='<p>'+cr+' صح · '+(dn-cr)+' غلط · '+pt+' نقطة</p>';
+   h+='<button class="primary" data-breakgo="1">كمّل من سؤال '+(dn+1)+'</button></div>';
+   h+='<p class="build">build '+BUILD+'</p>';
+   app.innerHTML=h;return;
+  }
   var rawQ=list[Math.min(exam.index,list.length-1)];if(!rawQ){state.view='start';return render()}
   var q=viewQ(rawQ);
   var choice=exam.answers[q.id],ansd=typeof choice==='number',ok=ansd&&choice===q.answer,to=choice===-1;
@@ -328,9 +338,10 @@ document.addEventListener('click',function(ev){
  var t=ev.target.closest('button');if(!t)return;
  var d=t.dataset;
  if(d.mode){state.mode=d.mode;persist();render();return}
- if(d.start!==undefined&&t.hasAttribute('data-start')){celebrated=false;state.run={c:0,t:0,points:0};state.exam={scope:null,mode:state.mode,index:0,answers:{},done:false,order:roundOrder(null,state.mode),perms:buildPerms(listFor(null,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
- if(d.topic){celebrated=false;state.run={c:0,t:0,points:0};state.exam={scope:d.topic,mode:state.mode,index:0,answers:{},done:false,order:roundOrder(d.topic,state.mode),perms:buildPerms(listFor(d.topic,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
- if(d.resume){state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
+ if(d.start!==undefined&&t.hasAttribute('data-start')){celebrated=false;state.run={c:0,t:0,points:0};state.exam={scope:null,mode:state.mode,index:0,answers:{},done:false,order:roundOrder(null,state.mode),perms:buildPerms(listFor(null,state.mode))};state.exam.break=false;state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
+ if(d.topic){celebrated=false;state.run={c:0,t:0,points:0};state.exam={scope:d.topic,mode:state.mode,index:0,answers:{},done:false,order:roundOrder(d.topic,state.mode),perms:buildPerms(listFor(d.topic,state.mode))};state.exam.break=false;state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
+ if(d.breakgo){state.exam.break=false;persist();render();window.scrollTo(0,0);return}
+ if(d.resume){state.exam.break=false;state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.view){stopSpeak();state.view=d.view;persist();render();window.scrollTo(0,0);return}
  if(d.answer!==undefined){var list=currentList(),q=list[state.exam.index];
   if(typeof state.exam.answers[q.id]==='number')return;
@@ -344,12 +355,12 @@ document.addEventListener('click',function(ev){
    state.run.points=(state.run.points||0)+roundPoints(L,state.exam.answers);
    state.run.c=(state.run.c||0)+score(L,state.exam.answers);
    state.run.t=(state.run.t||0)+L.length;}
-  else{state.exam.index++}
+  else{state.exam.index++;if(state.exam.mode==='exam'&&state.exam.index%20===0&&state.exam.index<L.length)state.exam.break=true}
   persist();render();startTimer();
   if(ending)celebrate();
   return}
- if(d.restart){celebrated=false;state.run={c:0,t:0,points:0};var sc=state.exam.scope;state.exam={scope:sc,mode:state.mode,index:0,answers:{},done:false,order:roundOrder(sc,state.mode),perms:buildPerms(listFor(sc,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
- if(d.continue){celebrated=false;var sc2=state.exam.scope;state.exam={scope:sc2,mode:state.mode,index:0,answers:{},done:false,order:roundOrder(sc2,state.mode),perms:buildPerms(listFor(sc2,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
+ if(d.restart){celebrated=false;state.run={c:0,t:0,points:0};var sc=state.exam.scope;state.exam={scope:sc,mode:state.mode,index:0,answers:{},done:false,order:roundOrder(sc,state.mode),perms:buildPerms(listFor(sc,state.mode))};state.exam.break=false;state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
+ if(d.continue){celebrated=false;var sc2=state.exam.scope;state.exam={scope:sc2,mode:state.mode,index:0,answers:{},done:false,order:roundOrder(sc2,state.mode),perms:buildPerms(listFor(sc2,state.mode))};state.exam.break=false;state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.reset){state.history={};state.lastFirst=null;state.exam={scope:null,mode:state.mode,index:0,answers:{},done:false};persist();render();window.scrollTo(0,0);return}
  if(d.goto){var secEl=null;stopSpeak();state.view='rules';persist();render();window.scrollTo(0,0);
   secEl=document.getElementById('sec-'+d.goto);if(secEl)secEl.scrollIntoView({block:'start'});return}
