@@ -97,7 +97,7 @@ button{font:inherit;cursor:pointer}
 var D=JSON.parse(document.getElementById('data').textContent);
 var S=D.sections, TOTAL=D.total, ALL=S.reduce(function(a,s){return a.concat(s.questions)},[]);
 var LS='basmga.site.v1';
-var BUILD='2026-12-29 00:45';
+var BUILD='2026-12-29 00:52';
 function load(){try{return JSON.parse(localStorage.getItem(LS))||null}catch(e){return null}}
 function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
 var state=load()||{view:'start',mode:'exam',exam:{scope:null,index:0,answers:{},done:false},speaking:null,history:{},lastFirst:null};
@@ -106,6 +106,7 @@ function persist(){save(state)}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function poolOf(id){return 'exam'}  /* كل الأسئلة في نفس المخزن: الامتحان بياخدهم كلهم، واللعب 20 منهم */
 var BYID={};ALL.forEach(function(q){BYID[q.id]=q});
+(function(){var e=state.exam;if(!e)return;if(e.order){e.order=e.order.filter(function(id){return !!BYID[id]});if(!e.order.length)e.order=null}if(e.answers){Object.keys(e.answers).forEach(function(k){if(!BYID[k])delete e.answers[k]})}if(state.history){Object.keys(state.history).forEach(function(k){if(!BYID[k])delete state.history[k]})}if(state.view==='exam'&&!e.order&&!listFor(e.scope,e.mode).length){state.view='start'}if(state.view==='result'&&!Object.keys(e.answers||{}).length){state.view='start'}})();
 function listFor(scope,mode){var pool=mode||state.mode;var base=scope?(S.filter(function(x){return x.id===scope})[0]||{questions:[]}).questions:ALL;return base.filter(function(q){return poolOf(q.id)===pool})}
 function shuffledIds(arr){var a=arr.map(function(q){return q.id});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function currentList(){var e=state.exam;if(!e.order||!e.order.length)return listFor(e.scope,e.mode);return e.order.map(function(id){return BYID[id]}).filter(Boolean)}
