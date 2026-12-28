@@ -66,6 +66,8 @@ button{font:inherit;cursor:pointer}
 .foot{font-size:12px;color:var(--ink2);margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
 .sec{border-top:1px solid var(--line);margin-top:26px;padding-top:18px}
 @media(min-width:760px){.wrap{padding:32px 28px 80px}h1{font-size:32px}}
+.qart{display:flex;justify-content:center;color:var(--teal);margin:4px 0 10px}
+@media(max-width:420px){.qart svg{width:48px;height:48px}}
 </style>
 </head>
 <body>
@@ -94,6 +96,9 @@ function buildOrder(scope,mode){var pool=listFor(scope,mode),unseen=[],wrong=[],
  if(order.length>1&&order[0]===state.lastFirst){var tmp=order[0];order[0]=order[1];order[1]=tmp}
  if(order.length)state.lastFirst=order[0];
  return order}
+function buildPerms(pool){var perms={};pool.forEach(function(q){var idx=q.options.map(function(_,i){return i});for(var i=idx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t}perms[q.id]=idx});return perms}
+function viewQ(q){var p=state.exam&&state.exam.perms?state.exam.perms[q.id]:null;if(!p||p.length!==q.options.length)return q;
+ var opts=p.map(function(i){return q.options[i]});return {id:q.id,extra:q.extra,q:q.q,why:q.why,options:opts,answer:p.indexOf(q.answer)}}
 function doneCount(scope,mode){return listFor(scope,mode).filter(function(q){var h=hist(q.id);return h&&(h.right||h.wrong)}).length}
 function sectionOf(id){for(var i=0;i<S.length;i++){if(S[i].questions.some(function(q){return q.id===id}))return S[i]}return null}
 var synth=('speechSynthesis' in window);
@@ -127,6 +132,29 @@ function playClip(id,texts){
 function playNext(){if(!queue.length){return}var next=queue.shift();playClip(next.id,next.texts)}
 function playQueue(list){queue=list.slice();playNext()}
 var SPK={};
+var ICONS={
+ sentence:'<rect x="3" y="9" width="26" height="12" rx="3"/><path d="M8 15h6M18 15h7"/>',
+ preposition:'<path d="M6 24h20"/><rect x="10" y="7" width="12" height="10" rx="3"/><path d="M16 17v7"/>',
+ agreement:'<circle cx="10" cy="16" r="4"/><circle cx="22" cy="16" r="4"/><path d="M14 16h4"/>',
+ appositive:'<path d="M9 8c-3 4-3 12 0 16"/><path d="M23 8c3 4 3 12 0 16"/><path d="M13 16h6"/>',
+ biology:'<circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="3.5"/>',
+ botany:'<path d="M8 24c0-9 6-15 16-15 0 10-6 15-16 15z"/><path d="M8 24l9-9"/>',
+ conjunctions:'<path d="M13 19l-2 2a4 4 0 006 6l3-3"/><path d="M19 13l2-2a4 4 0 00-6-6l-3 3"/><path d="M12 16h8"/>',
+ prefixes:'<path d="M16 5l11 11-11 11L5 16z"/><path d="M16 11v6"/>',
+ skill24:'<path d="M6 10h20M6 16h20M6 22h20"/>',
+ skill25:'<path d="M6 12h8M18 12h8M6 20h8M18 20h8"/><path d="M14 16h4"/>',
+ tags:'<circle cx="16" cy="16" r="11"/><path d="M13 13a3 3 0 116 0c0 2-3 2-3 5"/><circle cx="16" cy="23" r="1"/>',
+ passive:'<path d="M6 16h14"/><path d="M16 11l6 5-6 5"/><circle cx="6" cy="16" r="2"/>',
+ 'adjective-clauses':'<path d="M11 8v16M21 8v16"/><path d="M13 16h6"/>',
+ inversion:'<path d="M7 11h16l-4-4"/><path d="M25 21H9l4 4"/>',
+ 'count-nouns':'<circle cx="10" cy="12" r="2.5"/><circle cx="20" cy="12" r="2.5"/><circle cx="10" cy="21" r="2.5"/><path d="M18 21h6"/>',
+ comparatives:'<path d="M16 7v18"/><path d="M9 12h14"/><path d="M6 12l-2 6h8z"/><path d="M26 12l-2 6h8z"/>',
+ 'gerund-infinitive':'<path d="M6 20l6-8 6 8"/><path d="M24 8v16"/>',
+ 'number-of':'<path d="M12 7l-3 18M22 7l-3 18"/><path d="M6 14h22M5 21h22"/>'
+};
+function qArt(id){var sec=sectionOf(id);var key=sec?sec.id:'sentence';var body=ICONS[key]||ICONS.sentence;
+ return '<div class="qart"><svg viewBox="0 0 32 32" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg></div>'}
+
 function speechTexts(id){return SPK[id]||[]}
 function score(list,ans){return list.filter(function(q){return ans[q.id]===q.answer}).length}
 function render(){
@@ -154,12 +182,14 @@ function render(){
   S.forEach(function(s,i){h+='<button class="topic" data-topic="'+esc(s.id)+'"><span class="n">'+(i+1)+'</span><span class="t"><b>'+esc(s.titleAr)+'</b><span>'+esc(s.titleEn)+'</span></span><span class="c">'+s.questions.length+' سؤال</span></button>'});
   h+='</div>';
  } else if(state.view==='exam'){
-  var q=list[Math.min(exam.index,list.length-1)];if(!q){state.view='start';return render()}
+  var rawQ=list[Math.min(exam.index,list.length-1)];if(!rawQ){state.view='start';return render()}
+  var q=viewQ(rawQ);
   var choice=exam.answers[q.id],ansd=typeof choice==='number',ok=ansd&&choice===q.answer,to=choice===-1;
   h+='<div class="game"><b>'+points+' نقطة</b>'+(streak>1?'<span style="color:var(--teal);font-weight:600">🔥 '+streak+' ورا بعض</span>':'')+(exam.mode==='play'&&!ansd?'<span class="timer">⏱ '+timeLeft+' ثانية</span>':'')+'</div>';
   if(streak>=3&&ansd)h+='<div class="cheer">تمام! '+streak+' صح ورا بعض</div>';
   h+='<div class="counter"><b>سؤال '+(exam.index+1)+' من '+list.length+'</b><span>'+esc(scopeTitle||(sectionOf(q.id)||{}).titleAr||'')+'</span>'+(state.speaking?'<button class="quit" data-stop="1">وقف الصوت</button>':'')+'<button class="quit" data-view="start">خروج</button></div>';
   h+='<div class="bar"><span style="width:'+Math.round((exam.index+(ansd?1:0))/list.length*100)+'%"></span></div>';
+  if(exam.mode==='play')h+=qArt(q.id);
   if(q.extra)h+='<p class="badge">تمارين إضافية</p>';
   h+='<p class="sentence">'+esc(q.q)+'</p>'+speakBtn('q-'+q.id,'اسمع السؤال',[q.q,'الاختيارات:'].concat(q.options));
   q.options.forEach(function(o,i){var c='opt';if(ansd&&choice===i)c+=ok?' right':' wrong';if(ansd&&!ok&&i===q.answer)c+=' right';
@@ -171,10 +201,10 @@ function render(){
   h+='<div class="card"><p class="label">النتيجة</p><h2>نتيجتك '+correct+' من '+list.length+'</h2>';
   h+='<p class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</p>';
   h+='<p>'+correct+' صح · '+(answered-correct)+' غلط'+(scopeTitle?' · '+esc(scopeTitle):'')+'</p><p>'+points+' نقطة'+(exam.mode==='play'?' · وضع اللعب بالوقت':'')+'</p>';
-  h+='<button class="primary" data-restart="1">أعد الامتحان</button><button class="secondary" data-view="rules">راجع القواعد</button><button class="secondary" data-view="start">الصفحة الأولى</button></div>';
+  h+='<button class="primary" data-restart="1">'+(exam.mode==='play'?'جولة تانية (20 سؤال)':'أعد الامتحان')+'</button><button class="secondary" data-view="rules">راجع القواعد</button><button class="secondary" data-view="start">الصفحة الأولى</button></div>';
   var wrongs=list.filter(function(x){return typeof exam.answers[x.id]==='number'&&exam.answers[x.id]!==x.answer});
   if(wrongs.length){h+='<div class="card"><p class="label">اللي غلط</p><h2>راجع الأخطاء</h2>';
-   wrongs.forEach(function(x){var sec=sectionOf(x.id);
+   wrongs.forEach(function(xr){var x=viewQ(xr);var sec=sectionOf(x.id);
     h+='<div class="wrong"><p class="topic-label">'+esc((sec||{}).titleAr||'')+'</p><p class="sentence">'+esc(x.q)+'</p><p class="answer bad">إجابتك: '+esc(exam.answers[x.id]===-1?'مفيش إجابة':x.options[exam.answers[x.id]])+'</p><p class="answer ok">الصح: '+esc(x.options[x.answer])+'</p><p class="why">'+esc(x.why)+'</p>'+speakBtn('w-'+x.id,'اسمع الشرح',[x.q,'الصح: '+x.options[x.answer],x.why])+'</div>'});
    h+='</div>'}else{h+='<div class="card"><h2>مفيش أخطاء</h2><p>كل الأسئلة صح. جرّب تاني من غير ما تبص على حاجة.</p></div>'}
  } else {
@@ -210,19 +240,19 @@ document.addEventListener('click',function(ev){
  var t=ev.target.closest('button');if(!t)return;
  var d=t.dataset;
  if(d.mode){state.mode=d.mode;persist();render();return}
- if(d.start!==undefined&&t.hasAttribute('data-start')){state.exam={scope:null,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(null,state.mode)};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
- if(d.topic){state.exam={scope:d.topic,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(d.topic,state.mode)};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
+ if(d.start!==undefined&&t.hasAttribute('data-start')){state.exam={scope:null,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(null,state.mode).slice(0,state.mode==='play'?20:9999),perms:buildPerms(listFor(null,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
+ if(d.topic){state.exam={scope:d.topic,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(d.topic,state.mode).slice(0,state.mode==='play'?20:9999),perms:buildPerms(listFor(d.topic,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.resume){state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.view){stopSpeak();state.view=d.view;persist();render();window.scrollTo(0,0);return}
  if(d.answer!==undefined){var list=listFor(state.exam.scope),q=list[state.exam.index];
   if(typeof state.exam.answers[q.id]==='number')return;
   var v=parseInt(d.answer,10);state.exam.answers[q.id]=v;
-  var h=state.history[q.id]||{right:0,wrong:0};if(v===q.answer){h.right=(h.right||0)+1}else{h.wrong=(h.wrong||0)+1}
+  var vq=viewQ(q);var h=state.history[q.id]||{right:0,wrong:0};if(v===vq.answer){h.right=(h.right||0)+1}else{h.wrong=(h.wrong||0)+1}
   h.last=Date.now();state.history[q.id]=h;persist();clearTimer();render();return}
  if(d.next){var L=listFor(state.exam.scope);window.scrollTo(0,0);
   if(state.exam.index>=L.length-1){state.exam.done=true;state.view='result'}else{state.exam.index++}
   persist();render();startTimer();return}
- if(d.restart){var sc=state.exam.scope;state.exam={scope:sc,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(sc,state.mode)};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
+ if(d.restart){var sc=state.exam.scope;state.exam={scope:sc,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(sc,state.mode).slice(0,state.mode==='play'?20:9999),perms:buildPerms(listFor(sc,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.reset){state.history={};state.lastFirst=null;state.exam={scope:null,mode:state.mode,index:0,answers:{},done:false};persist();render();window.scrollTo(0,0);return}
  if(d.stop){var ap=getPlayer();if(ap)ap.pause();queue=[];currentId=null;stopSpeak();return}
  if(d.speak){playClip(d.speak,speechTexts(d.speak));return}
