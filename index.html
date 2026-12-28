@@ -97,7 +97,7 @@ button{font:inherit;cursor:pointer}
 var D=JSON.parse(document.getElementById('data').textContent);
 var S=D.sections, TOTAL=D.total, ALL=S.reduce(function(a,s){return a.concat(s.questions)},[]);
 var LS='basmga.site.v1';
-var BUILD='2026-12-29 00:52';
+var BUILD='2026-12-29 00:57';
 function load(){try{return JSON.parse(localStorage.getItem(LS))||null}catch(e){return null}}
 function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
 var state=load()||{view:'start',mode:'exam',exam:{scope:null,index:0,answers:{},done:false},speaking:null,history:{},lastFirst:null};
@@ -107,7 +107,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function poolOf(id){return 'exam'}  /* كل الأسئلة في نفس المخزن: الامتحان بياخدهم كلهم، واللعب 20 منهم */
 var BYID={};ALL.forEach(function(q){BYID[q.id]=q});
 (function(){var e=state.exam;if(!e)return;if(e.order){e.order=e.order.filter(function(id){return !!BYID[id]});if(!e.order.length)e.order=null}if(e.answers){Object.keys(e.answers).forEach(function(k){if(!BYID[k])delete e.answers[k]})}if(state.history){Object.keys(state.history).forEach(function(k){if(!BYID[k])delete state.history[k]})}if(state.view==='exam'&&!e.order&&!listFor(e.scope,e.mode).length){state.view='start'}if(state.view==='result'&&!Object.keys(e.answers||{}).length){state.view='start'}})();
-function listFor(scope,mode){var pool=mode||state.mode;var base=scope?(S.filter(function(x){return x.id===scope})[0]||{questions:[]}).questions:ALL;return base.filter(function(q){return poolOf(q.id)===pool})}
+function listFor(scope,mode){var base=scope?(S.filter(function(x){return x.id===scope})[0]||{questions:[]}).questions:ALL;return base}
 function shuffledIds(arr){var a=arr.map(function(q){return q.id});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function currentList(){var e=state.exam;if(!e.order||!e.order.length)return listFor(e.scope,e.mode);return e.order.map(function(id){return BYID[id]}).filter(Boolean)}
 function hist(id){return state.history?state.history[id]:null}
@@ -254,7 +254,7 @@ function render(){
   h+='<button class="secondary" data-view="rules">راجع القواعد</button>';
   if(synth)h+='<button class="secondary" data-speakall="1">🔊 شغّل الشرح بالصوت</button>';
   var dc=doneCount(null,state.mode),tc=listFor(null,state.mode).length;
-  h+='<p class="note">امتحان: '+listFor(null,'exam').length+' سؤال · العب: '+listFor(null,'play').length+' سؤال — كل وضع أسئلته مختلفة، والترتيب بيتغير كل مرة.<br>خلصت '+dc+' من '+tc+' في '+(state.mode==='play'?'اللعب':'الامتحان')+'. الأسئلة اللي جاوبتها صح بتتباعد، واللي غلط فيها بترجعلك بدري.</p>';
+  h+='<p class="note">امتحان: '+listFor(null,'exam').length+' سؤال كلهم ورا بعض · العب: 20 سؤال في كل جولة — نفس الأسئلة والترتيب بيتغير كل مرة.<br>خلصت '+dc+' من '+tc+' في '+(state.mode==='play'?'اللعب':'الامتحان')+'. الأسئلة اللي جاوبتها صح بتتباعد، واللي غلط فيها بترجعلك بدري.</p>';
   if(state.history&&Object.keys(state.history).length)h+='<button class="secondary" data-reset="1">ابدأ من الأول (امسح تقدمي)</button>';
   h+='</div><div class="card"><p class="label">أو امتحان صغير</p><h2>امتحان موضوع واحد</h2><p>عايز تتمرن على موضوع معين؟ اختار الموضوع.</p>';
   S.forEach(function(s,i){h+='<button class="topic" data-topic="'+esc(s.id)+'"><span class="n">'+(i+1)+'</span><span class="t"><b>'+esc(s.titleAr)+'</b><span>'+esc(s.titleEn)+'</span></span><span class="c">'+s.questions.length+' سؤال</span></button>'});
