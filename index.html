@@ -243,7 +243,7 @@ function render(){
   h+='<p class="note">إجاباتك بتتحفظ على جهازك، فتقدر تخرج وتكمل بعدين.</p>';
  } else if(state.view==='result'){
   h+='<div class="card"><p class="label">النتيجة</p><h2>نتيجتك '+correct+' من '+list.length+'</h2>';
-  if(pct>=70)h+='<div class="celebrate">'+confetti()+'<p class="congrats">مبروك! '+(pct>=90?'نتيجة ممتازة':'نتيجة حلوة')+' 🎉</p></div>';
+  if(pct>=70)h+='<div class="celebrate">'+confetti()+'<p class="congrats">مبروك يا اشطر شطوره! 🎉 '+(pct>=90?'نتيجة ممتازة':'نتيجة حلوة')+'</p></div>';
   h+='<p class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</p>';
   h+='<p>'+correct+' صح · '+(answered-correct)+' غلط'+(scopeTitle?' · '+esc(scopeTitle):'')+'</p><p>'+points+' نقطة'+(exam.mode==='play'?' · وضع اللعب بالوقت':'')+'</p>';
   h+='<button class="primary" data-restart="1">'+(exam.mode==='play'?'جولة تانية (20 سؤال)':'أعد الامتحان')+'</button><button class="secondary" data-view="rules">راجع القواعد</button><button class="secondary" data-view="start">الصفحة الأولى</button></div>';
