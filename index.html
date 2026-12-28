@@ -244,7 +244,7 @@ function render(){
   h+='<p class="note">إجاباتك بتتحفظ على جهازك، فتقدر تخرج وتكمل بعدين.</p>';
  } else if(state.view==='result'){
   h+='<div class="card"><p class="label">النتيجة</p><h2>نتيجتك '+correct+' من '+list.length+'</h2>';
-  if(pct>=70)h+='<div class="celebrate">'+confetti()+'<p class="congrats">'+(CONGRATS[Math.floor(Math.random()*CONGRATS.length)])+' 🎉 '+(pct>=90?'نتيجة ممتازة':'نتيجة حلوة')+'</p></div>';
+  h+='<div class="celebrate">'+confetti()+'<p class="congrats">'+(CONGRATS[Math.floor(Math.random()*CONGRATS.length)])+' 🎉 '+(pct>=90?'نتيجة ممتازة':(pct>=70?'نتيجة حلوة':'يلا نجرب تاني'))+'</p></div>';
   h+='<p class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</p>';
   h+='<p>'+correct+' صح · '+(answered-correct)+' غلط'+(scopeTitle?' · '+esc(scopeTitle):'')+'</p><p>'+points+' نقطة'+(exam.mode==='play'?' · وضع اللعب بالوقت':'')+'</p>';
   if(exam.mode==='play'&&state.run&&state.run.t>list.length)h+='<p class="note">مجموعك في اللعب: '+state.run.c+' من '+state.run.t+'</p>';
@@ -289,8 +289,8 @@ document.addEventListener('click',function(ev){
  var t=ev.target.closest('button');if(!t)return;
  var d=t.dataset;
  if(d.mode){state.mode=d.mode;persist();render();return}
- if(d.start!==undefined&&t.hasAttribute('data-start')){state.run={c:0,t:0};state.exam={scope:null,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(null,state.mode).slice(0,state.mode==='play'?20:9999),perms:buildPerms(listFor(null,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
- if(d.topic){state.run={c:0,t:0};state.exam={scope:d.topic,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(d.topic,state.mode).slice(0,state.mode==='play'?20:9999),perms:buildPerms(listFor(d.topic,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
+ if(d.start!==undefined&&t.hasAttribute('data-start')){state.run={c:0,t:0};state.exam={scope:null,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(null,state.mode).slice(0,20),perms:buildPerms(listFor(null,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
+ if(d.topic){state.run={c:0,t:0};state.exam={scope:d.topic,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(d.topic,state.mode).slice(0,20),perms:buildPerms(listFor(d.topic,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.resume){state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.view){stopSpeak();state.view=d.view;persist();render();window.scrollTo(0,0);return}
  if(d.answer!==undefined){var list=listFor(state.exam.scope),q=list[state.exam.index];
@@ -301,7 +301,7 @@ document.addEventListener('click',function(ev){
  if(d.next){var L=listFor(state.exam.scope);window.scrollTo(0,0);
   if(state.exam.index>=L.length-1){state.exam.done=true;state.view='result'}else{state.exam.index++}
   persist();render();startTimer();return}
- if(d.restart){state.run={c:0,t:0};var sc=state.exam.scope;state.exam={scope:sc,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(sc,state.mode).slice(0,state.mode==='play'?20:9999),perms:buildPerms(listFor(sc,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
+ if(d.restart){state.run={c:0,t:0};var sc=state.exam.scope;state.exam={scope:sc,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(sc,state.mode).slice(0,20),perms:buildPerms(listFor(sc,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.continue){var sc2=state.exam.scope;state.exam={scope:sc2,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(sc2,state.mode).slice(0,20),perms:buildPerms(listFor(sc2,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.reset){state.history={};state.lastFirst=null;state.exam={scope:null,mode:state.mode,index:0,answers:{},done:false};persist();render();window.scrollTo(0,0);return}
  if(d.stop){var ap=getPlayer();if(ap)ap.pause();queue=[];currentId=null;stopSpeak();return}
