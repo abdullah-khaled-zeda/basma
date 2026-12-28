@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>كل مهارات بصمجه في صفحة واحدة</title>
 <style>
 :root{--ink:#231f20;--ink2:#5d5758;--line:#e9e5e4;--teal:#2f7566;--red:#c22633;--page:#faf8f7;--card:#ffffff}
@@ -74,6 +77,8 @@ button{font:inherit;cursor:pointer}
 @media(max-width:420px){.qart svg{width:48px;height:48px}}
 .celebrate{position:relative;overflow:hidden;border-radius:14px;background:#eef5f2;padding:18px 14px;text-align:center;margin:0 0 12px}
 .congrats{font-size:18px;font-weight:700;color:var(--teal);margin:0;position:relative;z-index:1}
+.band{font-size:14px;color:var(--ink2);margin:6px 0 0;position:relative;z-index:1}
+.build{text-align:center;font-size:11px;color:#a8a2a1;margin:18px 0 0;direction:ltr}
 .confetti span{position:absolute;top:-10px;width:6px;height:10px;border-radius:2px;opacity:.9;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(140px) rotate(260deg);opacity:0}}
 .fall{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
@@ -92,6 +97,7 @@ button{font:inherit;cursor:pointer}
 var D=JSON.parse(document.getElementById('data').textContent);
 var S=D.sections, TOTAL=D.total, ALL=S.reduce(function(a,s){return a.concat(s.questions)},[]);
 var LS='basmga.site.v1';
+var BUILD='2026-12-29 00:35';
 function load(){try{return JSON.parse(localStorage.getItem(LS))||null}catch(e){return null}}
 function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
 var state=load()||{view:'start',mode:'exam',exam:{scope:null,index:0,answers:{},done:false},speaking:null,history:{},lastFirst:null};
@@ -271,8 +277,8 @@ function render(){
  } else if(state.view==='result'){
   h+='<div class="card"><p class="label">النتيجة</p><h2>نتيجتك '+correct+' من '+list.length+'</h2>';
   var band=pct>=90?'نتيجة ممتازة، إنت متمكن منها خلاص':pct>=70?'نتيجة حلوة، كده تمام':pct>=50?'قربت خالص، شوية كمان وتوصل':pct>=30?'ماشي في الطريق، كمّل وهتوصل':'يلا نجرب تاني، كل محاولة بتفرق';
-  var cheer=pct>=70?(CONGRATS[Math.floor(Math.random()*CONGRATS.length)]+' 🎉 '+band):(band+' 💪');
-  h+='<div class="celebrate">'+confetti()+'<p class="congrats">'+cheer+'</p></div>';
+  var cheer=CONGRATS[Math.floor(Math.random()*CONGRATS.length)]+' 🎉';
+  h+='<div class="celebrate">'+confetti()+'<p class="congrats">'+cheer+'</p><p class="band">'+band+'</p></div>';
   h+='<p class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</p>';
   h+='<p>'+correct+' صح · '+(answered-correct)+' غلط'+(scopeTitle?' · '+esc(scopeTitle):'')+'</p><p>'+points+' نقطة'+(exam.mode==='play'?' · وضع اللعب بالوقت':'')+'</p>';
   if(state.run&&state.run.t>list.length)h+='<p class="note">مجموعك في الجلسة: '+state.run.c+' من '+state.run.t+' · '+state.run.points+' نقطة</p>';
@@ -301,6 +307,7 @@ function render(){
    h+='</div>'});
  }
  h+='<p class="foot">كل الأسئلة والأمثلة من ملف بصمجه (54 سلايد)، وزوّدنا تمارين إضافية عليها. إجاباتك بتتحفظ على جهازك بس.</p>';
+ h+='<p class="build">build '+BUILD+'</p>';
  app.innerHTML=h;
  if(state.speaking&&!document.querySelector('.speak.on')){/* keep */}
 }
