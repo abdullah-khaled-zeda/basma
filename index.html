@@ -295,7 +295,7 @@ var timeLeft=25,timer=null;
 function clearTimer(){if(timer){clearInterval(timer);timer=null}}
 function startTimer(){
  clearTimer();timeLeft=25;
- var exam=state.exam,list=listFor(exam.scope),q=list[exam.index];
+ var exam=state.exam,list=currentList(),q=list[exam.index];
  if(!q||typeof exam.answers[q.id]==='number')return;
  timer=setInterval(function(){timeLeft--;var el=document.querySelector('.timer');if(el)el.textContent='⏱ '+timeLeft+' ثانية';
   if(timeLeft<=0){clearTimer();if(typeof state.exam.answers[q.id]!=='number'){state.exam.answers[q.id]=-1;persist();render()}}},1000);
@@ -308,12 +308,12 @@ document.addEventListener('click',function(ev){
  if(d.topic){state.run={c:0,t:0};state.exam={scope:d.topic,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(d.topic,state.mode).slice(0,20),perms:buildPerms(listFor(d.topic,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.resume){state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.view){stopSpeak();state.view=d.view;persist();render();window.scrollTo(0,0);return}
- if(d.answer!==undefined){var list=listFor(state.exam.scope),q=list[state.exam.index];
+ if(d.answer!==undefined){var list=currentList(),q=list[state.exam.index];
   if(typeof state.exam.answers[q.id]==='number')return;
   var v=parseInt(d.answer,10);state.exam.answers[q.id]=v;
   var vq=viewQ(q);var h=state.history[q.id]||{right:0,wrong:0};if(v===vq.answer){h.right=(h.right||0)+1}else{h.wrong=(h.wrong||0)+1}
   h.last=Date.now();state.history[q.id]=h;state.run=state.run||{c:0,t:0};state.run.t++;if(v===vq.answer)state.run.c++;persist();clearTimer();render();return}
- if(d.next){var L=listFor(state.exam.scope);window.scrollTo(0,0);
+ if(d.next){var L=currentList();window.scrollTo(0,0);
   if(state.exam.index>=L.length-1){state.exam.done=true;state.view='result'}else{state.exam.index++}
   persist();render();startTimer();return}
  if(d.restart){state.run={c:0,t:0};var sc=state.exam.scope;state.exam={scope:sc,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(sc,state.mode).slice(0,20),perms:buildPerms(listFor(sc,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
