@@ -249,7 +249,8 @@ function render(){
   h+='<p>'+correct+' صح · '+(answered-correct)+' غلط'+(scopeTitle?' · '+esc(scopeTitle):'')+'</p><p>'+points+' نقطة'+(exam.mode==='play'?' · وضع اللعب بالوقت':'')+'</p>';
   if(exam.mode==='play'&&state.run&&state.run.t>list.length)h+='<p class="note">مجموعك في اللعب: '+state.run.c+' من '+state.run.t+'</p>';
   if(exam.mode==='play'){h+='<button class="primary" data-continue="1">كمل لعب (20 سؤال جديد)</button><button class="secondary" data-restart="1">العب تاني (من الأول)</button>'}
-  else{h+='<button class="primary" data-restart="1">أعد الامتحان</button>'}<button class="secondary" data-view="rules">راجع القواعد</button><button class="secondary" data-view="start">الصفحة الأولى</button></div>';
+  else{h+='<button class="primary" data-restart="1">أعد الامتحان</button>'}
+  h+='<button class="secondary" data-view="rules">راجع القواعد</button><button class="secondary" data-view="start">الصفحة الأولى</button></div>';
   var wrongs=list.filter(function(x){return typeof exam.answers[x.id]==='number'&&exam.answers[x.id]!==x.answer});
   if(wrongs.length){h+='<div class="card"><p class="label">اللي غلط</p><h2>راجع الأخطاء</h2>';
    wrongs.forEach(function(xr){var x=viewQ(xr);var sec=sectionOf(x.id);
