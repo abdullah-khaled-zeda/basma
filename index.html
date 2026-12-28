@@ -232,16 +232,16 @@ function render(){
  var correct=score(list,exam.answers),answered=Object.keys(exam.answers).length;
  var scopeTitle=exam.scope?(S.filter(function(s){return s.id===exam.scope})[0]||{}).titleAr:null;
  var streak=0;list.forEach(function(q){var a=exam.answers[q.id];if(typeof a!=='number')return;streak=(a===q.answer)?streak+1:0});
- var points=correct*10+(streak>=3?streak*2:0);
+ var points=roundPoints(list,exam.answers);
  var pct=list.length?Math.round(correct/list.length*100):0;
  var stars=pct>=90?3:pct>=70?2:pct>=50?1:0;
  if(state.view==='start'){
   h+='<h1>كل مهارات بصمجه في صفحة واحدة</h1><p class="sub">'+S.length+' موضوع · '+TOTAL+' سؤال · امتحان ومراجعة وألعاب وصوت</p>';
   h+='<p class="note" style="margin:0 0 14px">اقرا القاعدة مرة، جرّب الأسئلة، وكل إجابة بتعرف فيها صح ليه أو غلط ليه. في صوت بيقرا كل حاجة لو مش عايز تقرا.</p>';
   h+='<div class="card"><p class="label">الامتحان</p><h2>ابدأ من هنا</h2>';
-  h+='<p>'+TOTAL+' سؤال من ملف بصمجه، بالترتيب. تختار الإجابة، تشوف صح ولا غلط وليه، وبعدين «التالي».</p>';
+  h+='<p>كل جولة 20 سؤال من ملف بصمجه، بترتيب بيتغير كل مرة. تختار الإجابة، تشوف صح ولا غلط وليه، وبعدين «التالي».</p>';
   h+='<div class="modes"><button class="mode'+(state.mode==='exam'?' on':'')+'" data-mode="exam">امتحان</button><button class="mode'+(state.mode==='play'?' on':'')+'" data-mode="play">العب</button></div>';
-  h+='<button class="primary" data-start="">'+(state.mode==='play'?'العب ('+TOTAL+' سؤال بالوقت)':'ابدأ الامتحان الكامل ('+TOTAL+' سؤال)')+'</button>';
+  h+='<button class="primary" data-start="">'+(state.mode==='play'?'العب (20 سؤال بالوقت)':'ابدأ الامتحان (20 سؤال)')+'</button>';
   if(answered>0&&!exam.done)h+='<button class="secondary" data-resume="1">كمّل '+(scopeTitle||'الامتحان')+' (سؤال '+(exam.index+1)+' من '+list.length+')</button>';
   h+='<button class="secondary" data-view="rules">راجع القواعد</button>';
   if(synth)h+='<button class="secondary" data-speakall="1">🔊 شغّل الشرح بالصوت</button>';
