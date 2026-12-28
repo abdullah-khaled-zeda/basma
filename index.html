@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كل مهارات بصمجه في صفحة واحدة</title>
 <style>
-:root{--ink:#251f21;--ink2:#585254;--line:#e7e4e5;--teal:#3f7f70;--red:#c22633;--page:#fdfcfb}
+:root{--ink:#231f20;--ink2:#5d5758;--line:#e9e5e4;--teal:#2f7566;--red:#c22633;--page:#faf8f7;--card:#ffffff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
-.wrap{max-width:720px;margin:0 auto;padding:20px 18px 60px}
-h1{font-size:26px;line-height:1.35;margin:6px 0 4px}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+h1{font-size:27px;line-height:1.35;margin:6px 0 6px}
 .sub{color:var(--ink2);font-size:14px;margin:0 0 18px}
-.card{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px;background:#fff}
+.card{border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px;background:var(--card);box-shadow:0 1px 2px rgba(35,31,32,.04)}
 .label{color:var(--ink2);font-size:12px;margin:0 0 4px}
-h2{font-size:20px;margin:0 0 10px}
+h2{font-size:21px;line-height:1.4;margin:0 0 10px}
 p{margin:0 0 10px}
 button{font:inherit;cursor:pointer}
-.primary{width:100%;min-height:52px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:16px;font-weight:600;margin:0 0 10px}
-.secondary{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:15px;margin:0 0 10px}
+.primary{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;margin:0 0 10px;box-shadow:0 2px 6px rgba(35,31,32,.12)}
+.secondary{width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-size:15px;margin:0 0 10px}
 .modes{display:flex;gap:8px;margin:0 0 14px}
 .mode{flex:1;min-height:44px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2)}
 .mode.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
@@ -27,19 +27,22 @@ button{font:inherit;cursor:pointer}
 .topic .t b{font-size:15px}
 .topic .t span{font-size:12px;color:var(--ink2)}
 .topic .c{font-size:12px;color:var(--ink2)}
-.game{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--ink2);margin:0 0 8px}
+.game{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--ink2);margin:0 0 4px}
 .game b{color:var(--ink)}
 .timer{margin-inline-start:auto;color:var(--ink);font-weight:600}
 .bar{height:4px;background:var(--line);border-radius:999px;overflow:hidden;margin:0 0 16px}
 .bar span{display:block;height:100%;background:var(--teal)}
-.counter{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink2);margin:0 0 10px}
+.counter{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink2);margin:0 0 10px;position:sticky;top:0;background:var(--page);padding:8px 0;z-index:5}
 .counter b{color:var(--ink);font-size:14px}
 .counter .quit{margin-inline-start:auto;border:0;background:none;color:var(--ink2);text-decoration:underline;min-height:44px}
-.sentence{direction:ltr;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:17px;margin:0 0 10px;background:#fff}
+.sentence{direction:ltr;text-align:left;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:18px;line-height:1.6;margin:0 0 12px;background:#fff}
 .speak{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);font-size:13px;margin:0 0 10px}
 .speak.on{border-color:var(--teal);color:var(--teal)}
-.opt{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:start;font-size:15px;margin:0 0 8px;color:var(--ink)}
-.opt.right{border-color:var(--teal);background:#eef5f2;font-weight:600}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:start;font-size:16px;margin:0 0 10px;color:var(--ink);transition:border-color .15s,background .15s}
+.opt:active{border-color:var(--teal)}
+.opt .ol{flex:none;width:26px;height:26px;border-radius:999px;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink2)}
+.opt.right{border-color:var(--teal);background:#edf5f2;font-weight:600}
+.opt.right .ol{border-color:var(--teal);color:var(--teal)}
 .opt.wrong{border-color:var(--red);background:#fdeff0}
 .feedback{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0 0}
 .feedback.ok{border-color:#bcd9d1}
@@ -55,7 +58,7 @@ button{font:inherit;cursor:pointer}
 .terms{border-top:1px solid var(--line);margin-top:12px}
 .term{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .term b{min-width:110px}
-.stars{font-size:26px;color:var(--teal);letter-spacing:4px;margin:0 0 8px}
+.stars{font-size:30px;color:var(--teal);letter-spacing:6px;margin:0 0 10px}
 .wrong{border-top:1px solid var(--line);padding:14px 0}
 .wrong .topic-label{font-size:12px;color:var(--ink2);margin:0 0 6px}
 .answer{margin:0 0 4px;font-size:15px}
@@ -66,7 +69,8 @@ button{font:inherit;cursor:pointer}
 .foot{font-size:12px;color:var(--ink2);margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
 .sec{border-top:1px solid var(--line);margin-top:26px;padding-top:18px}
 @media(min-width:760px){.wrap{padding:32px 28px 80px}h1{font-size:32px}}
-.qart{display:flex;justify-content:center;color:var(--teal);margin:4px 0 10px}
+.qart{display:flex;justify-content:center;color:var(--teal);margin:6px 0 12px}
+.qart svg{width:64px;height:64px}
 @media(max-width:420px){.qart svg{width:48px;height:48px}}
 .celebrate{position:relative;overflow:hidden;border-radius:14px;background:#eef5f2;padding:18px 14px;text-align:center;margin:0 0 12px}
 .congrats{font-size:18px;font-weight:700;color:var(--teal);margin:0;position:relative;z-index:1}
@@ -75,6 +79,8 @@ button{font:inherit;cursor:pointer}
 .fall{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .fall span{position:absolute;top:-30px;font-size:20px;animation:drop linear forwards}
 @keyframes drop{to{transform:translateY(110vh) rotate(300deg);opacity:.2}}
+.rulelink{border:0;background:none;color:var(--teal);font:inherit;font-size:14px;text-decoration:underline;min-height:44px;padding:0 2px;cursor:pointer}
+.sec{scroll-margin-top:12px}
 </style>
 </head>
 <body>
@@ -229,6 +235,7 @@ function render(){
  var stars=pct>=90?3:pct>=70?2:pct>=50?1:0;
  if(state.view==='start'){
   h+='<h1>كل مهارات بصمجه في صفحة واحدة</h1><p class="sub">'+S.length+' موضوع · '+TOTAL+' سؤال · امتحان ومراجعة وألعاب وصوت</p>';
+  h+='<p class="note" style="margin:0 0 14px">اقرا القاعدة مرة، جرّب الأسئلة، وكل إجابة بتعرف فيها صح ليه أو غلط ليه. في صوت بيقرا كل حاجة لو مش عايز تقرا.</p>';
   h+='<div class="card"><p class="label">الامتحان</p><h2>ابدأ من هنا</h2>';
   h+='<p>'+TOTAL+' سؤال من ملف بصمجه، بالترتيب. تختار الإجابة، تشوف صح ولا غلط وليه، وبعدين «التالي».</p>';
   h+='<div class="modes"><button class="mode'+(state.mode==='exam'?' on':'')+'" data-mode="exam">امتحان</button><button class="mode'+(state.mode==='play'?' on':'')+'" data-mode="play">العب</button></div>';
@@ -253,9 +260,10 @@ function render(){
   if(exam.mode==='play')h+=artFor(q);
   if(q.extra)h+='<p class="badge">تمارين إضافية</p>';
   h+='<p class="sentence">'+esc(q.q)+'</p>'+speakBtn('q-'+q.id,'اسمع السؤال',[q.q,'الاختيارات:'].concat(q.options));
+  var LET=['أ','ب','ج','د','هـ'];
   q.options.forEach(function(o,i){var c='opt';if(ansd&&choice===i)c+=ok?' right':' wrong';if(ansd&&!ok&&i===q.answer)c+=' right';
-   h+='<button class="'+c+'" data-answer="'+i+'"'+(ansd?' disabled':'')+'>'+esc(o)+'</button>'});
-  if(ansd){h+='<div class="feedback '+(ok?'ok':'bad')+'"><p class="verdict">'+(to?'الوقت خلص':(ok?'صح':'غلط'))+'</p><p class="why">'+esc(q.why)+'</p>'+speakBtn('f-'+q.id,'اسمع الشرح',[(to?'الوقت خلص':(ok?'صح':'غلط')),q.why])+'</div>';
+   h+='<button class="'+c+'" data-answer="'+i+'"'+(ansd?' disabled':'')+'><span class="ol">'+LET[i]+'</span>'+esc(o)+'</button>'});
+  if(ansd){h+='<div class="feedback '+(ok?'ok':'bad')+'"><p class="verdict">'+(to?'الوقت خلص':(ok?'صح':'غلط'))+'</p><p class="why">'+esc(q.why)+'</p>'+speakBtn('f-'+q.id,'اسمع الشرح',[(to?'الوقت خلص':(ok?'صح':'غلط')),q.why])+'<button class="rulelink" data-goto="'+esc((sectionOf(q.id)||{}).id||'')+'">راجع القاعدة</button></div>';
    h+='<button class="primary" style="margin-top:14px" data-next="1">'+(exam.index>=list.length-1?'شوف نتيجتك':'التالي')+'</button>'}
   h+='<p class="note">إجاباتك بتتحفظ على جهازك، فتقدر تخرج وتكمل بعدين.</p>';
  } else if(state.view==='result'){
@@ -267,7 +275,7 @@ function render(){
   h+='<p>'+correct+' صح · '+(answered-correct)+' غلط'+(scopeTitle?' · '+esc(scopeTitle):'')+'</p><p>'+points+' نقطة'+(exam.mode==='play'?' · وضع اللعب بالوقت':'')+'</p>';
   if(exam.mode==='play'&&state.run&&state.run.t>list.length)h+='<p class="note">مجموعك في اللعب: '+state.run.c+' من '+state.run.t+'</p>';
   if(exam.mode==='play'){h+='<button class="primary" data-continue="1">كمل لعب (20 سؤال جديد)</button><button class="secondary" data-restart="1">العب تاني (من الأول)</button>'}
-  else{h+='<button class="primary" data-restart="1">أعد الامتحان</button>'}
+  else{h+='<button class="primary" data-continue="1">كمّل امتحان (20 سؤال جديد)</button><button class="secondary" data-restart="1">امتحان من الأول</button>'}
   h+='<button class="secondary" data-view="rules">راجع القواعد</button><button class="secondary" data-view="start">الصفحة الأولى</button></div>';
   var wrongs=list.filter(function(x){return typeof exam.answers[x.id]==='number'&&exam.answers[x.id]!==x.answer});
   if(wrongs.length){h+='<div class="card"><p class="label">اللي غلط</p><h2>راجع الأخطاء</h2>';
@@ -279,7 +287,7 @@ function render(){
   h+='<button class="primary" data-start="">ابدأ الامتحان</button>';
   if(synth)h+='<button class="secondary" data-speakall="1">'+(state.speaking==='all'?'⏹ وقف الصوت':'🔊 اسمع كل القواعد')+'</button>';
   h+='<button class="secondary" data-view="start">الصفحة الأولى</button></div>';
-  S.forEach(function(s){h+='<div class="sec"><p class="label">'+esc(s.extra?'تمارين إضافية':s.titleEn)+'</p><h2>'+esc(s.titleAr)+'</h2>';
+  S.forEach(function(s){h+='<div class="sec" id="sec-'+esc(s.id)+'"><p class="label">'+esc(s.extra?'تمارين إضافية':s.titleEn)+'</p><h2>'+esc(s.titleAr)+'</h2>';
    h+='<p>'+esc(s.rule)+'</p>'+speakBtn('s-'+s.id,'اسمع القاعدة',[s.titleAr,s.rule].concat(s.steps||[]));
    if(s.steps){h+='<ol class="walk">'+s.steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'}
    s.examples.forEach(function(e,i){SPK['e-'+s.id+'-'+i]=[e.en].concat(e.fix?['التصحيح: '+e.fix]:[]).concat(e.walk);
@@ -326,6 +334,8 @@ document.addEventListener('click',function(ev){
  if(d.restart){celebrated=false;state.run={c:0,t:0};var sc=state.exam.scope;state.exam={scope:sc,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(sc,state.mode).slice(0,20),perms:buildPerms(listFor(sc,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.continue){celebrated=false;var sc2=state.exam.scope;state.exam={scope:sc2,mode:state.mode,index:0,answers:{},done:false,order:buildOrder(sc2,state.mode).slice(0,20),perms:buildPerms(listFor(sc2,state.mode))};state.view='exam';persist();render();window.scrollTo(0,0);startTimer();return}
  if(d.reset){state.history={};state.lastFirst=null;state.exam={scope:null,mode:state.mode,index:0,answers:{},done:false};persist();render();window.scrollTo(0,0);return}
+ if(d.goto){var secEl=null;stopSpeak();state.view='rules';persist();render();window.scrollTo(0,0);
+  secEl=document.getElementById('sec-'+d.goto);if(secEl)secEl.scrollIntoView({block:'start'});return}
  if(d.stop){var ap=getPlayer();if(ap)ap.pause();queue=[];currentId=null;stopSpeak();return}
  if(d.speak){playClip(d.speak,speechTexts(d.speak));return}
  if(d.speakall){
