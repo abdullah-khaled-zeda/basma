@@ -260,7 +260,9 @@ function render(){
   h+='<p class="note">إجاباتك بتتحفظ على جهازك، فتقدر تخرج وتكمل بعدين.</p>';
  } else if(state.view==='result'){
   h+='<div class="card"><p class="label">النتيجة</p><h2>نتيجتك '+correct+' من '+list.length+'</h2>';
-  h+='<div class="celebrate">'+confetti()+'<p class="congrats">'+(CONGRATS[Math.floor(Math.random()*CONGRATS.length)])+' 🎉 '+(pct>=90?'نتيجة ممتازة':(pct>=70?'نتيجة حلوة':'يلا نجرب تاني'))+'</p></div>';
+  var band=pct>=90?'نتيجة ممتازة، إنت متمكن منها خلاص':pct>=70?'نتيجة حلوة، كده تمام':pct>=50?'قربت خالص، شوية كمان وتوصل':pct>=30?'ماشي في الطريق، كمّل وهتوصل':'يلا نجرب تاني، كل محاولة بتفرق';
+  var cheer=pct>=70?(CONGRATS[Math.floor(Math.random()*CONGRATS.length)]+' 🎉 '+band):(band+' 💪');
+  h+='<div class="celebrate">'+confetti()+'<p class="congrats">'+cheer+'</p></div>';
   h+='<p class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</p>';
   h+='<p>'+correct+' صح · '+(answered-correct)+' غلط'+(scopeTitle?' · '+esc(scopeTitle):'')+'</p><p>'+points+' نقطة'+(exam.mode==='play'?' · وضع اللعب بالوقت':'')+'</p>';
   if(exam.mode==='play'&&state.run&&state.run.t>list.length)h+='<p class="note">مجموعك في اللعب: '+state.run.c+' من '+state.run.t+'</p>';
