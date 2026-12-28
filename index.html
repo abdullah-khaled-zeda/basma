@@ -72,6 +72,9 @@ button{font:inherit;cursor:pointer}
 .congrats{font-size:18px;font-weight:700;color:var(--teal);margin:0;position:relative;z-index:1}
 .confetti span{position:absolute;top:-10px;width:6px;height:10px;border-radius:2px;opacity:.9;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(140px) rotate(260deg);opacity:0}}
+.fall{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.fall span{position:absolute;top:-30px;font-size:20px;animation:drop linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(300deg);opacity:.2}}
 </style>
 </head>
 <body>
@@ -136,6 +139,18 @@ function playClip(id,texts){
 function playNext(){if(!queue.length){return}var next=queue.shift();playClip(next.id,next.texts)}
 function playQueue(list){queue=list.slice();playNext()}
 var SPK={};
+function applause(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var ctx=new C();var dur=2.6;
+ for(var i=0;i<55;i++){var t=ctx.currentTime+Math.random()*dur;var len=Math.floor(ctx.sampleRate*0.05);var buf=ctx.createBuffer(1,len,ctx.sampleRate);var d=buf.getChannelData(0);
+  for(var j=0;j<len;j++){d[j]=(Math.random()*2-1)*Math.pow(1-j/len,3)}
+  var b=ctx.createBufferSource();b.buffer=buf;var f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=900+Math.random()*1400;var g=ctx.createGain();g.gain.value=0.22;
+  b.connect(f);f.connect(g);g.connect(ctx.destination);b.start(t)}
+ setTimeout(function(){try{ctx.close()}catch(e){}},4000)}catch(e){}}
+function rain(){var box=document.createElement('div');box.className='fall';var items=['🌹','⭐','🌹','✨'];
+ for(var i=0;i<26;i++){var sp=document.createElement('span');sp.textContent=items[i%items.length];sp.style.left=(Math.random()*96)+'%';
+  sp.style.animationDuration=(2.4+Math.random()*1.8)+'s';sp.style.animationDelay=(Math.random()*0.9)+'s';sp.style.fontSize=(14+Math.random()*14)+'px';box.appendChild(sp)}
+ document.body.appendChild(box);setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box)},5200)}
+var celebrated=false;
+function celebrate(){if(celebrated)return;celebrated=true;applause();rain()}
 var CONGRATS=['مبروك يا اشطر شطوره!','مبروك يا اشطر بطابيطوووو!','فخور بيكي ي كتكوتي'];
 function confetti(){var colors=['#3f7f70','#7fbfae','#e0b84c','#c22633'],out='';for(var i=0;i<14;i++){var l=(i*7+5)%96;var d=(i%7)*0.12;out+='<span style="left:'+l+'%;background:'+colors[i%4]+';animation-delay:'+d+'s"></span>'}return '<div class="confetti" aria-hidden="true">'+out+'</div>'}
 var SCENES={
