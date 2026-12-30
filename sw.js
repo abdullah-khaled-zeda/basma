@@ -2,7 +2,7 @@ const CACHE='basma-pwa-shell-v1';
 const BASE=self.registration.scope;
 const HOME=new URL('./',BASE).href;
 const OFFLINE=new URL('offline.html',BASE).href;
-const STATIC=['offline.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'].map(p=>new URL(p,BASE).href);
+const STATIC=['offline.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'].map(p=>new URL(p,BASE).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll([HOME,...STATIC]);await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('basma-pwa-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
 async function partialResponse(response,range){
