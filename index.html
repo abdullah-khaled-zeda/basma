@@ -87,6 +87,13 @@ button{font:inherit;cursor:pointer}
 .rulelink{border:0;background:none;color:var(--teal);font:inherit;font-size:14px;text-decoration:underline;min-height:44px;padding:0 2px;cursor:pointer}
 .sec{scroll-margin-top:12px}
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#C2185B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -374,5 +381,7 @@ document.addEventListener('click',function(ev){
 });
 render();if(state.view==='exam')startTimer();
 </script>
+
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(error=>console.error("Service worker registration failed",error)));}</script>
 </body>
 </html>
